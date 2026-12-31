@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+generated/
+*.log
+*.db
+*.db-journal
+.DS_Store
+
+.env
+.env.*
+!.env.example
