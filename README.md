@@ -25,6 +25,8 @@ Financy is a personal finance manager. Record what you earn and spend, organize 
 
 The only requirement is [Docker](https://docs.docker.com/get-docker/) with Docker Compose.
 
+Ports **5174** (web app) and **4000** (GraphQL API) must be free. If another program is using one of them, Docker fails with "port is already allocated" or "address already in use": stop that program and run the command again.
+
 ```bash
 git clone https://github.com/Alemoretti/financy.git
 cd financy
