@@ -1,0 +1,11 @@
+node_modules
+dist
+coverage
+src/generated
+**/*.test.ts
+*.db
+*.db-journal
+.env
+.env.*
+Dockerfile
+.dockerignore

@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    init: true
+    environment:
+      PORT: 4000
+      DATABASE_URL: file:/app/data/financy.db
+      # For local use only. Set a long random value to deploy.
+      JWT_SECRET: ${JWT_SECRET:-local-development-secret}
+    ports:
+      - "4000:4000"
+    volumes:
+      - backend-data:/app/data
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:4000/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  backend-data:

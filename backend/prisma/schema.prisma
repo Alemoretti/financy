@@ -1,0 +1,84 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  categories   Category[]
+  transactions Transaction[]
+}
+
+model Category {
+  id           String        @id @default(uuid())
+  title        String
+  description  String?
+  icon         CategoryIcon
+  color        CategoryColor
+  createdAt    DateTime      @default(now())
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId       String
+  transactions Transaction[]
+
+  @@index([userId])
+}
+
+model Transaction {
+  id            String          @id @default(uuid())
+  description   String
+  type          TransactionType
+  amountInCents Int
+  /// Calendar day as YYYY-MM-DD, so it never shifts between time zones.
+  date          String
+  createdAt     DateTime        @default(now())
+  user          User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId        String
+  category      Category?       @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  categoryId    String?
+
+  @@index([userId, date])
+  @@index([categoryId])
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum CategoryColor {
+  GREEN
+  BLUE
+  PURPLE
+  PINK
+  RED
+  ORANGE
+  YELLOW
+}
+
+enum CategoryIcon {
+  BRIEFCASE
+  CAR
+  HEART
+  PIGGY_BANK
+  SHOPPING_CART
+  TICKET
+  TOOL_CASE
+  UTENSILS
+  PAW
+  HOUSE
+  GIFT
+  DUMBBELL
+  BOOK
+  LUGGAGE
+  MAILBOX
+  RECEIPT
+}
