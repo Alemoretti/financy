@@ -5,6 +5,7 @@ import { Categories } from './pages/categories.tsx'
 import { Profile } from './pages/profile.tsx'
 import { SignIn } from './pages/sign-in.tsx'
 import { SignUp } from './pages/sign-up.tsx'
+import { Transactions } from './pages/transactions.tsx'
 
 export function App() {
   const { isSignedIn } = useAuth()
@@ -15,6 +16,7 @@ export function App() {
         <Routes>
           <Route element={<AppLayout />}>
             <Route index element={null} />
+            <Route path="/transactions" element={<Transactions />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="*" element={<Navigate to="/" replace />} />

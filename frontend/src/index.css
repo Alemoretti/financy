@@ -56,4 +56,23 @@
   button:not(:disabled) {
     @apply cursor-pointer;
   }
+
+  /* An empty date shows the same placeholder as the other fields. The field needs `required`. */
+  input[type="date"] {
+    @apply relative;
+  }
+
+  input[type="date"]:invalid:not(:focus)::before {
+    content: "Selecione";
+    @apply absolute text-gray-400;
+  }
+
+  input[type="date"]:invalid:not(:focus)::-webkit-datetime-edit {
+    @apply opacity-0;
+  }
+
+  /* Clicking anywhere on the field opens the calendar. */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    @apply absolute inset-0 size-full cursor-pointer opacity-0;
+  }
 }
