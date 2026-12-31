@@ -28,4 +28,6 @@ export const client = new ApolloClient({
     new HttpLink({ uri: import.meta.env.VITE_BACKEND_URL }),
   ]),
   cache: new InMemoryCache(),
+  // Shows cached data at once and updates it, since a change in one page affects the others.
+  defaultOptions: { watchQuery: { fetchPolicy: 'cache-and-network' } },
 })

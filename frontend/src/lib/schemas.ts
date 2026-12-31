@@ -1,4 +1,6 @@
 import { z } from 'zod'
+import type { CategoryColor, CategoryIcon } from '../gql/graphql.ts'
+import { categoryColors, categoryIcons } from './categories.ts'
 
 const name = z
   .string()
@@ -27,3 +29,25 @@ export const signUpSchema = z.object({
 })
 
 export const profileSchema = z.object({ name })
+
+export const categorySchema = z.object({
+  title: z.string().trim().min(1, 'Informe o título.').max(50, 'Use no máximo 50 caracteres.'),
+  description: z.string().trim().max(200, 'Use no máximo 200 caracteres.'),
+  icon: z.enum(Object.keys(categoryIcons) as CategoryIcon[]),
+  color: z.enum(Object.keys(categoryColors) as CategoryColor[]),
+})
+
+export const transactionSchema = z.object({
+  type: z.enum(['INCOME', 'EXPENSE']),
+  description: z
+    .string()
+    .trim()
+    .min(1, 'Informe a descrição.')
+    .max(100, 'Use no máximo 100 caracteres.'),
+  date: z.iso.date('Informe a data.'),
+  amountInCents: z
+    .number()
+    .positive('Informe o valor.')
+    .max(999_999_999, 'O valor máximo é R$ 9.999.999,99.'),
+  categoryId: z.string(),
+})
