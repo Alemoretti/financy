@@ -4,6 +4,8 @@ import { defineConfig } from 'vitest/config'
 export const testDatabaseUrl = 'file:./test.db'
 
 export default defineConfig({
+  // Resolves packages as Node.js does. The default loads a second copy of graphql.
+  ssr: { resolve: { conditions: ['module-sync', 'node'] } },
   test: {
     include: ['src/**/*.test.ts'],
     globalSetup: 'test/setup.ts',

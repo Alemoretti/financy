@@ -1,10 +1,10 @@
-import { createGraphQLError } from 'graphql-yoga'
+import { GraphQLError } from 'graphql'
 import type { z } from 'zod'
 
 type ErrorCode = 'BAD_USER_INPUT' | 'CONFLICT' | 'NOT_FOUND' | 'UNAUTHENTICATED'
 
 export function createError(code: ErrorCode, message: string) {
-  return createGraphQLError(message, { extensions: { code } })
+  return new GraphQLError(message, { extensions: { code } })
 }
 
 export function parseInput<T extends z.ZodType>(schema: T, input: unknown): z.output<T> {
