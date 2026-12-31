@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
 import { AppLayout } from './components/app-layout.tsx'
 import { useAuth } from './lib/auth.tsx'
 import { Categories } from './pages/categories.tsx'
+import { Dashboard } from './pages/dashboard.tsx'
 import { Profile } from './pages/profile.tsx'
 import { SignIn } from './pages/sign-in.tsx'
 import { SignUp } from './pages/sign-up.tsx'
@@ -15,7 +16,7 @@ export function App() {
       {isSignedIn ? (
         <Routes>
           <Route element={<AppLayout />}>
-            <Route index element={null} />
+            <Route index element={<Dashboard />} />
             <Route path="/transactions" element={<Transactions />} />
             <Route path="/categories" element={<Categories />} />
             <Route path="/profile" element={<Profile />} />
