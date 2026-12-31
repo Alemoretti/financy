@@ -45,6 +45,15 @@ npm run db:migrate
 npm run dev
 ```
 
+### Tests
+
+The tests use a separate database file, created automatically:
+
+```bash
+cd backend
+npm test
+```
+
 ## Status
 
 Work in progress.
