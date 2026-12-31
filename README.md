@@ -31,11 +31,22 @@ cd financy
 docker compose up --build
 ```
 
-The GraphQL API runs at http://localhost:4000/graphql. Open it in the browser to explore the schema and run queries. Database migrations run automatically when it starts.
+Open http://localhost:5174, create an account and start by adding your categories.
 
-### Running the backend without Docker
+| Service | Address |
+| --- | --- |
+| Web app | http://localhost:5174 |
+| GraphQL API | http://localhost:4000/graphql |
 
-Requires Node.js 24 or later.
+Open the API address in the browser to explore the schema and run queries. Database migrations run automatically when the backend starts, and the data is kept in a Docker volume. To stop the app, run `docker compose down`; add `-v` to also delete the data.
+
+Docker Compose uses a default `JWT_SECRET` meant only for local use. To deploy, set your own long random value in the environment.
+
+## Running without Docker
+
+Requires Node.js 24 or later. If the app is running in Docker, stop it first, because both use the same ports.
+
+**Backend**
 
 ```bash
 cd backend
@@ -45,15 +56,33 @@ npm run db:migrate
 npm run dev
 ```
 
-### Tests
-
-The tests use a separate database file, created automatically:
+**Frontend**, in another terminal:
 
 ```bash
-cd backend
-npm test
+cd frontend
+cp .env.example .env
+npm install
+npm run dev
 ```
 
-## Status
+### Environment variables
 
-Work in progress.
+| File | Variable | Description |
+| --- | --- | --- |
+| `backend/.env` | `PORT` | API port |
+| `backend/.env` | `DATABASE_URL` | SQLite file |
+| `backend/.env` | `JWT_SECRET` | Secret used to sign the access tokens |
+| `frontend/.env` | `VITE_BACKEND_URL` | GraphQL API address |
+
+### Tests
+
+Run `npm test` inside `backend/` or `frontend/`. The backend tests use a separate database file, created automatically.
+
+### GraphQL types
+
+The frontend types are generated from `backend/schema.graphql`. After changing the schema or a query, run `npm run codegen` inside `frontend/`.
+
+## Good to know
+
+- Deleting a category keeps its transactions, which become uncategorized.
+- Password recovery is not available yet.

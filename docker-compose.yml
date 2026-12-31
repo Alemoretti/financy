@@ -17,5 +17,16 @@ services:
       timeout: 5s
       retries: 10
 
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_BACKEND_URL: http://localhost:4000/graphql
+    ports:
+      - "5174:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+
 volumes:
   backend-data:
