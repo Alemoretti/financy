@@ -1,12 +1,33 @@
 type Query {
   "The signed-in user."
   me: User!
+
+  "Every category of the user, in alphabetical order."
+  categories: [Category!]!
+
+  "Transactions of the user, from newest to oldest."
+  transactions(filter: TransactionFilter, page: Int! = 1, pageSize: Int! = 10): TransactionPage!
+
+  "Months with transactions as YYYY-MM, from newest to oldest."
+  transactionMonths: [String!]!
+
+  "Total balance, and the income and expenses of a month given as YYYY-MM."
+  summary(month: String!): Summary!
 }
 
 type Mutation {
   signUp(input: SignUpInput!): AuthPayload!
   signIn(input: SignInInput!): AuthPayload!
   updateProfile(input: UpdateProfileInput!): User!
+
+  createCategory(input: CategoryInput!): Category!
+  updateCategory(id: ID!, input: CategoryInput!): Category!
+  "Its transactions are kept, without a category."
+  deleteCategory(id: ID!): ID!
+
+  createTransaction(input: TransactionInput!): Transaction!
+  updateTransaction(id: ID!, input: TransactionInput!): Transaction!
+  deleteTransaction(id: ID!): ID!
 }
 
 type User {
@@ -35,4 +56,97 @@ input SignInInput {
 
 input UpdateProfileInput {
   name: String!
+}
+
+type Category {
+  id: ID!
+  title: String!
+  description: String
+  icon: CategoryIcon!
+  color: CategoryColor!
+  transactionCount: Int!
+  "Sum of the amounts of its transactions."
+  totalInCents: Float!
+}
+
+type Transaction {
+  id: ID!
+  description: String!
+  type: TransactionType!
+  amountInCents: Int!
+  "Calendar day as YYYY-MM-DD."
+  date: String!
+  category: Category
+}
+
+type TransactionPage {
+  items: [Transaction!]!
+  "Number of transactions that match the filter, in all pages."
+  total: Int!
+}
+
+type Summary {
+  balanceInCents: Float!
+  incomeInCents: Float!
+  expenseInCents: Float!
+}
+
+input CategoryInput {
+  title: String!
+  description: String
+  icon: CategoryIcon!
+  color: CategoryColor!
+}
+
+input TransactionInput {
+  description: String!
+  type: TransactionType!
+  "Always positive. The type tells whether it is income or an expense."
+  amountInCents: Int!
+  "Calendar day as YYYY-MM-DD."
+  date: String!
+  categoryId: ID
+}
+
+input TransactionFilter {
+  "Part of the description."
+  search: String
+  type: TransactionType
+  categoryId: ID
+  "Month as YYYY-MM."
+  month: String
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum CategoryColor {
+  GREEN
+  BLUE
+  PURPLE
+  PINK
+  RED
+  ORANGE
+  YELLOW
+}
+
+enum CategoryIcon {
+  BRIEFCASE
+  CAR
+  HEART
+  PIGGY_BANK
+  SHOPPING_CART
+  TICKET
+  TOOL_CASE
+  UTENSILS
+  PAW
+  HOUSE
+  GIFT
+  DUMBBELL
+  BOOK
+  LUGGAGE
+  MAILBOX
+  RECEIPT
 }
